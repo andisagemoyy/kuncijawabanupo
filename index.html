@@ -25,10 +25,7 @@ h1{font-size:clamp(20px,3vw,26px);line-height:1.15;margin:0 0 4px;font-weight:80
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#5b6080}
 #clear{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:transparent;font-size:22px;color:#5b6080;cursor:pointer;display:none}
 .track{display:block;width:100%;height:30px;margin-top:18px}
-.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
-.card button:focus-visible,#hide:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.tog{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);min-height:40px;cursor:pointer}
-.tog input{width:20px;height:20px;accent-color:var(--or)}
+#s:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 main{padding:18px max(5vw,16px) 40px}
 .count{color:var(--mute);font-size:14px;margin:0 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
@@ -42,7 +39,6 @@ main{padding:18px max(5vw,16px) 40px}
 .u b{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .u ol{margin:0;padding-left:22px}.u li{margin:3px 0}.u s{color:var(--mute)}.u em{font-style:normal;font-size:12px;font-weight:700;color:#c0392b}
 .a span{display:block;font-size:12px;font-weight:800;color:var(--or);letter-spacing:.02em;margin-bottom:2px}
-.card button{font:inherit;font-weight:700;font-size:15px;min-height:44px;width:100%;border:2px dashed var(--or);border-radius:8px;background:transparent;color:var(--or);cursor:pointer}
 mark{background:#ffd84a;color:#161a33;border-radius:3px;padding:0 2px}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
@@ -61,7 +57,6 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-t
 <rect width="800" height="46" fill="url(#sl)"/><rect y="20" width="800" height="5" fill="#c8ccdf"/><rect y="33" width="800" height="5" fill="#c8ccdf"/>
 </svg>
 </header>
-<div class="bar"><div class="wrap"><label class="tog"><input type="checkbox" id="hide"> Mode latihan (sembunyikan jawaban)</label></div></div>
 <main><div class="wrap"><p class="count" id="count"></p><div id="list"></div></div></main>
 <footer><div class="wrap">Sumber: hasil quiz "UPO PLR" 29 November 2026, nilai 95/100. Soal no. 60, 71, 73, 85, 86 dijawab salah atau tidak dijawab, jadi jawabannya belum diketahui; pilihan yang sudah terbukti salah dicoret. Soal no. 29 sama dengan no. 27, dan no. 58 sama dengan no. 25. Nomor mengikuti urutan pada quiz tersebut. Situs ini dibuat pribadi untuk belajar dan bukan situs resmi PT Kereta Api Indonesia (Persero).</div></footer>
 <script>
@@ -70,7 +65,7 @@ const D=[{"n": 2, "q": "Dalam kondisi tidak normal, petugas sebaiknya ...", "a":
 const CATS=[["Semua",null],["Langsir",/langsir|plr|wesel|handy|\bht\b|emplasemen|sinyal masuk|perintah/i],["Semboyan",/semboyan/i],["CITAR",/citar|integrity|commitment|teamwork|accountability|responsibility|insan kai/i],["Sarana",/lokomotif|gerbong|perangkai|kode kecepatan|panjang kereta/i],["Aturan & Nota",/nota dinas|peraturan|keputusan direksi|ibpr|vice president/i],["Sikap Kerja",null]];
 const cat=o=>{const t=o.q+" "+(o.a||"");if(/semboyan/i.test(o.q))return"Semboyan";if(CATS[3][1].test(t))return"CITAR";if(CATS[5][1].test(o.q))return"Aturan & Nota";if(CATS[4][1].test(o.q))return"Sarana";if(CATS[1][1].test(t))return"Langsir";return"Sikap Kerja"};
 D.forEach(o=>{o.c=cat(o);o.k=(o.n+" "+o.q+" "+(o.a||(o.opts||[]).join(" "))).toLowerCase()});
-let hide=false;const open=new Set();
+
 const s=document.getElementById("s"),list=document.getElementById("list"),count=document.getElementById("count"),clear=document.getElementById("clear");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hl=(t,ws)=>{let h=esc(t);if(!ws.length)return h;const re=new RegExp("("+ws.map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");return h.replace(re,"<mark>$1</mark>")};
@@ -80,12 +75,10 @@ function render(){
  clear.style.display=s.value?"block":"none";
  const r=D.filter(o=>ws.every(w=>o.k.includes(w)));
  count.textContent=r.length+" soal"+(ws.length?" cocok dengan pencarian":"");
- list.innerHTML=r.length?r.map(o=>`<article class="card"><div class="meta"><span class="no">No. ${o.n}</span><span>${o.c}</span></div><p class="q">${hl(o.q,ws)}</p>${o.a===null?unk(o,ws):hide&&!open.has(o.n)?`<button data-n="${o.n}">Lihat jawaban</button>`:`<div class="a"><span>JAWABAN</span>${hl(o.a,ws)}</div>`}</article>`).join(""):`<div class="empty">Soal tidak ditemukan. Coba kata kunci lain yang lebih pendek.</div>`;
+ list.innerHTML=r.length?r.map(o=>`<article class="card"><div class="meta"><span class="no">No. ${o.n}</span><span>${o.c}</span></div><p class="q">${hl(o.q,ws)}</p>${o.a===null?unk(o,ws):`<div class="a"><span>JAWABAN</span>${hl(o.a,ws)}</div>`}</article>`).join(""):`<div class="empty">Soal tidak ditemukan. Coba kata kunci lain yang lebih pendek.</div>`;
 }
 s.addEventListener("input",render);
 clear.addEventListener("click",()=>{s.value="";s.focus();render()});
-document.getElementById("hide").addEventListener("change",e=>{hide=e.target.checked;open.clear();render()});
-list.addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(b){open.add(+b.dataset.n);render()}});
 render();
 }
 </script></body></html>

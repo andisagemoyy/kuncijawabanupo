@@ -12,7 +12,6 @@ Website pencarian kunci jawaban quiz "UPO PLR". Ketik sebagian kata dari soal, l
 
 - Pencarian langsung, dengan kata yang dicari ditandai.
 
-- Mode latihan: jawaban disembunyikan dan dibuka satu per satu.
 
 ## Menjalankan
 
