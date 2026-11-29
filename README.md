@@ -11,7 +11,7 @@ Website pencarian kunci jawaban quiz "UPO PLR". Ketik sebagian kata dari soal, l
 ## Fitur
 
 - Pencarian langsung, dengan kata yang dicari ditandai.
-- Filter kategori: Langsir, Semboyan, CITAR, Sarana, Aturan & Nota, Sikap Kerja.
+
 - Mode latihan: jawaban disembunyikan dan dibuka satu per satu.
 
 ## Menjalankan
