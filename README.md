@@ -5,8 +5,8 @@ Website pencarian kunci jawaban quiz "UPO PLR". Ketik sebagian kata dari soal, l
 ## Isi
 
 - Lengkap 100 soal (no. 2–101; no. 1 adalah isian identitas), dari quiz 29 November 2026 (nilai 95/100).
-- 95 jawaban sudah terverifikasi benar.
-- 5 soal (no. 60, 71, 73, 85, 86) jawabannya belum diketahui; semua pilihannya ditampilkan dan pilihan yang sudah terbukti salah dicoret.
+- 97 jawaban sudah diketahui: 95 terverifikasi dari hasil quiz, ditambah koreksi soal 60 (C) dan 71 (A).
+- 3 soal (no. 73, 85, 86) jawabannya belum diketahui; semua pilihannya ditampilkan dan pilihan yang sudah terbukti salah dicoret.
 
 ## Fitur
 
